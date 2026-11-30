@@ -1,13 +1,13 @@
+import PageObject.RestAssuredTests.TestConfig;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
 public class SeleniumTests {
@@ -18,8 +18,8 @@ public class SeleniumTests {
 
     @BeforeEach
     void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
+         driver = new ChromeDriver();
+         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
@@ -47,9 +47,9 @@ public class SeleniumTests {
     @Test
     @Tag("SeleniumTests")
     void addProduct() {
-        driver.get(Credentials.BASE_URL);
+        driver.get(TestConfig.baseUrl());
         clickLoginButton();
-        fillLoginForm(Credentials.ADMIN_LOGIN, Credentials.ADMIN_PASSWORD);
+        fillLoginForm(TestConfig.adminLogin(), TestConfig.adminPassword());
         submitLogin();
 
 
@@ -68,9 +68,9 @@ public class SeleniumTests {
     @Test
     @Tag("SeleniumTests")
     void addToCartAndVerifyInModal() {
-        driver.get(Credentials.BASE_URL);
+        driver.get(TestConfig.baseUrl());
         clickLoginButton();
-        fillLoginForm(Credentials.ADMIN_LOGIN, Credentials.ADMIN_PASSWORD);
+        fillLoginForm(TestConfig.adminLogin(), TestConfig.adminPassword());
         submitLogin();
 
 
@@ -93,7 +93,7 @@ public class SeleniumTests {
     @Test
     @Tag("SeleniumTests")
     void loginWithInvalidCredentials() {
-        driver.get(Credentials.BASE_URL);
+        driver.get(TestConfig.baseUrl());
         clickLoginButton();
         fillLoginForm("wrong_login", "wrong_password");
         submitLogin();
@@ -108,9 +108,9 @@ public class SeleniumTests {
     @Test
     @Tag("SeleniumTests")
     void verifyCartPersistenceAfterRefresh() {
-        driver.get(Credentials.BASE_URL);
+        driver.get(TestConfig.baseUrl());
         clickLoginButton();
-        fillLoginForm(Credentials.ADMIN_LOGIN, Credentials.ADMIN_PASSWORD);
+        fillLoginForm(TestConfig.adminLogin(), TestConfig.adminPassword());
         submitLogin();
 
 
@@ -122,10 +122,8 @@ public class SeleniumTests {
 
         wait.until(elementToBeClickable(By.xpath("//*[@data-action='add-to-cart']"))).click();
         wait.until(elementToBeClickable(By.id("open-cart-btn"))).click();
-           // Обновляем страницу
         driver.navigate().refresh();
 
-        // Открываем корзину снова (модалка могла закрыться)
         wait.until(elementToBeClickable(By.id("open-cart-btn"))).click();
 
         String modalText = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".modal-content")))

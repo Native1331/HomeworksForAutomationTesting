@@ -1,3 +1,4 @@
+import PageObject.RestAssuredTests.TestConfig;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.AfterEach;
@@ -5,22 +6,29 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
+import static PageObject.SelenidePageObject.SelenidePageTests.postBasicRQ;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selenide.$$;
 import com.codeborne.selenide.*;
 import org.openqa.selenium.interactions.Actions;
 import static com.codeborne.selenide.Selenide.$;
+import static io.restassured.RestAssured.given;
 
 
 public class SelenideWithDragAndDropTests {
     SelenideElement firstElement = $(".product-card[data-name='Первый товар']");
     SelenideElement cartButton = $("#open-cart-btn");
+    String login = TestConfig.adminLogin();
+    String password = TestConfig.adminPassword();
 
     @BeforeEach
     void setUp() {
-        open(Credentials.BASE_URL);
+        open(TestConfig.baseUrl());
         $("body").shouldBe(exist);
     }
 
@@ -80,8 +88,8 @@ public class SelenideWithDragAndDropTests {
     @Tag("DrAndDrTests")
     void dragAndDropGood() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Первый товар");
         $("#n-price").setValue("50");
@@ -91,7 +99,7 @@ public class SelenideWithDragAndDropTests {
         firstElement.dragAndDrop(DragAndDropOptions.to(cartButton));
 
         $("div.toast").shouldHave(
-                text("Первый товар (1 шт.) добавлен в корзину"),
+                text("Первый товар 1 шт.) добавлен в корзину"),
                 Duration.ofSeconds(10));
         $(".products-grid").shouldBe(visible).shouldHave(text("Первый товар"));
 
@@ -101,8 +109,8 @@ public class SelenideWithDragAndDropTests {
     @Tag("DrAndDrTests")
     void anotherDragAndDropGood() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Первый товар");
         $("#n-price").setValue("50");
@@ -116,7 +124,7 @@ public class SelenideWithDragAndDropTests {
         //firstElement.dragAndDrop(DragAndDropOptions.to(cardButton));
 
         $("div.toast").shouldHave(
-                text("Первый товар (1 шт.) добавлен в корзину"),
+                text("Первый товар 1 шт.) добавлен в корзину"),
                 Duration.ofSeconds(10));
         $(".products-grid").shouldBe(visible).shouldHave(text("Первый товар"));
 
@@ -126,8 +134,8 @@ public class SelenideWithDragAndDropTests {
     @Tag("DrAndDrTests")
     void thirdDragAndDropGood() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Второй товар");
         $("#n-price").setValue("50");
@@ -147,7 +155,7 @@ public class SelenideWithDragAndDropTests {
         drapNdropActions.release().perform();
         sleep(2000);
         $("div.toast").shouldHave(
-                text("Первый товар (1 шт.) добавлен в корзину"),
+                text("Первый товар 1 шт.) добавлен в корзину"),
                 Duration.ofSeconds(10));
         $(".products-grid").shouldBe(visible).shouldHave(text("Первый товар"));
 
@@ -157,8 +165,8 @@ public class SelenideWithDragAndDropTests {
 @Tag("DrAndDrTests")
 void deletedFromCartGood() {
     $(".btn-outline").shouldBe(Condition.clickable).click();
-    $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-    $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+    $("input[placeholder='Username']").setValue(login);
+    $("input[placeholder='Password']").setValue(password);
     $("button.primary").click();
     $("#n-name").shouldBe(visible).setValue("Первый товар");
     $("#n-price").setValue("50");
@@ -166,7 +174,7 @@ void deletedFromCartGood() {
     $("a").shouldHave(text("Вернуться на сайт")).click();
     firstElement.dragAndDrop(DragAndDropOptions.to(cartButton));
     $("div.toast").shouldHave(
-            text("Первый товар (1 шт.) добавлен в корзину"),
+            text("Первый товар 1 шт.) добавлен в корзину"),
             Duration.ofSeconds(10));
     $("#open-cart-btn").click();
     ElementsCollection cards = $$(".cart-item");

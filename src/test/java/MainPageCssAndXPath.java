@@ -1,3 +1,4 @@
+import PageObject.RestAssuredTests.TestConfig;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -7,13 +8,13 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 
-public class MainPage {
-        /*    Задача 1: написать локаторы (допускаются и CSS-,
+public class MainPageCssAndXPath {
+        /*    Задача 1: написать локаторы допускаются и CSS-,
     и XPath-локаторы) для следующих элементов:
  1.1. Список названий товаров.
 1.2. Список цен товаров.
-1.3. Название товара с ценой 25 (добавьте через админку).
-            1.4. Цена товара с названием «Стакан» (добавьте через админку).
+1.3. Название товара с ценой 25 добавьте через админку).
+            1.4. Цена товара с названием «Стакан» добавьте через админку).
             1.5. Список карточек товаров в корзине.
 1.6. Кнопка корзины.
 
@@ -21,19 +22,21 @@ public class MainPage {
 
     Локаторы отправляются как ответ на платформе. Каждый локатор обёрнут в блок кода.*/
 
+    String login = TestConfig.adminLogin();
+    String password = TestConfig.adminPassword();
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver();
-        driver.get(Credentials.BASE_URL);
+        driver.get(TestConfig.baseUrl());
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
         try {
             WebElement admin = driver.findElement(By.xpath("//*[@class='btn-outline']"));
             admin.click();
             WebElement loginXpath = driver.findElement(By.xpath("//input[@placeholder='Username']"));
-            loginXpath.sendKeys(Credentials.ADMIN_LOGIN);
+            loginXpath.sendKeys("login");
             WebElement passwordById = driver.findElement(By.xpath("//input[@placeholder='Password']"));
-            passwordById.sendKeys(Credentials.ADMIN_PASSWORD);
+            passwordById.sendKeys("password");
             WebElement signIn = driver.findElement(By.xpath("//button[@class='primary']"));
             signIn.click();
 

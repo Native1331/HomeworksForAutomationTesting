@@ -1,21 +1,22 @@
+package OldHomeWork;
+
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 
 import java.util.List;
 
-import static io.restassured.http.ContentType.JSON;
-import static org.assertj.core.api.Assertions.*;
 import static io.restassured.RestAssured.given;
-
+import static io.restassured.http.ContentType.JSON;
+import static org.assertj.core.api.Assertions.as;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class AssertJTest {
-
-    private int idToDelete;
 
     private RequestSpecification basicRQ = new RequestSpecBuilder()
             .setBaseUri("http://localhost:8080/")
@@ -28,14 +29,9 @@ public class AssertJTest {
             .setBaseUri("http://localhost:8080/")
             .log(LogDetail.ALL)
             .build();
-    private RequestSpecification deleteBasicRQ = new RequestSpecBuilder()
-            .setBaseUri("http://localhost:8080/")
-            .addQueryParam("id", idToDelete)
-            .log(LogDetail.ALL)
-            .build();
 
     @Test
-    @Tag("AssertJTest")
+    @Tag("OldHomeWork.AssertJTest")
     void fullGoodsWorkflowTest() {
 
         Response postResponse = given()
@@ -69,11 +65,13 @@ public class AssertJTest {
                 .as("В ответе должно быть имя созданного товара 'Rose'")
                 .contains("Rose");
 
-        Integer idToDelete = getResponse.jsonPath().get("goods.find { it.name == 'Rose' }.id");
+        Integer idToDelete = getResponse.jsonPath()
+                .get("goods.find { it.name == 'Rose' }.id");
 
         assertThat(idToDelete)
                 .as("ID созданного товара 'Rose' не должен быть null")
                 .isNotNull();
+
         assertThat(idToDelete)
                 .as("ID товара должен быть валидным (больше 0)")
                 .isPositive();
@@ -89,13 +87,16 @@ public class AssertJTest {
                 .extract()
                 .response();
 
-
         assertThat(deleteResponse.statusCode())
                 .as("Код ответа при удалении должен быть 200")
                 .isEqualTo(200);
+
         String responseText = deleteResponse.asString();
 
         assertThat(responseText)
+                .as("Ответ на удаление должен подтверждать удаление товара")
                 .contains("Good with id")
                 .contains(String.valueOf(idToDelete))
-                .contains("deleted successfully");  }}
+                .contains("deleted successfully");
+    }
+}

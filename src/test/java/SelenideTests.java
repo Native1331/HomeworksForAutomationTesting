@@ -1,3 +1,4 @@
+import PageObject.RestAssuredTests.TestConfig;
 import com.codeborne.selenide.*;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -16,10 +17,11 @@ import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SelenideTests {
-
+    String login = TestConfig.adminLogin();
+    String password = TestConfig.adminPassword();
     @BeforeEach
     void setUp() {
-        open(Credentials.BASE_URL);
+        open(TestConfig.baseUrl());
         $(By.cssSelector("body")).shouldBe(exist);
     }
 
@@ -30,60 +32,7 @@ public class SelenideTests {
         closeWebDriver();
     }
 
-    private void cleanUpTestData() {
-       /* Первый вариант-удалить все товары, без конкретики
-              given()
-                .spec(postBasicRQ)
-                .auth().basic("admin", "secret123")
-                .when()
-                .delete("/goods")
-                .then()
-                .log().all()
-                .statusCode(200); */
-       //Вариант 2.Конкретные продукты.
-        List<String> targetNames = Arrays.asList(
-                "Дорогой товар", "Очень дорогой товар", "Товар для успеха",
-                "Ещё один товар", "Самый лучший", "Не дорогой товар",
-                "Не очень дорогой товар", "Совсем не дорогой товар",
-                "Проверка модального окна", "Первый товар", "Второй товар",
-                "Третий товар", "Модальное окно", "Dolls"
-        );
 
-        List<Map<String, Object>> allGoods = given()
-                .spec(postBasicRQ)
-                .auth().basic("admin", "secret123")
-                .when()
-                .get("/goods/list")
-                .then()
-                .log().all()
-                .statusCode(200)
-                .extract()
-                .jsonPath()
-                .getList("goods");
-
-        if (allGoods == null || allGoods.isEmpty()) {
-            System.out.println("Нет товаров для очистки — ничего не удаляем.");
-            return;}
-
-        for (Map<String, Object> good : allGoods) {
-            String name = (String) good.get("name");
-            if (targetNames.contains(name)) {
-                int id = ((Number) good.get("id")).intValue();
-
-                given()
-                        .spec(postBasicRQ)
-                        .auth().basic("admin", "secret123")
-                        .pathParam("id", id)
-                        .when()
-                        .delete("/goods/{id}")
-                        .then()
-                        .log().all()
-                        .statusCode(200);
-            }
-        }}
-
-
-   /*Selenide version для фронта
     private void cleanUpTestData() {
         try {
             System.out.println(" Начинаем очистку тестовых данных...");
@@ -127,7 +76,7 @@ public class SelenideTests {
         } catch (Exception e) {
             System.err.println(" Ошибка при очистке тестовых данных: " + e.getMessage());
         }
-    }*/
+    }
 
     private RequestSpecification postBasicRQ = new RequestSpecBuilder()
             .setBaseUri("http://localhost:8080/")
@@ -136,11 +85,11 @@ public class SelenideTests {
 
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void addProduct() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Самый лучший");
         $("#n-price").setValue("50");
@@ -150,11 +99,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void addToCartAndVerifyInModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Самый лучший");
         $("#n-price").setValue("50");
@@ -172,22 +121,22 @@ public class SelenideTests {
 
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void loginWithInvalidCredentials() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $(".alert.alert-danger")
                 .shouldHave(text("Неверные учетные данные пользователя"), Duration.ofSeconds(10));
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void verifyCartPersistenceAfterRefresh() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Товар для проверки корзины");
         $("#n-price").setValue("100");
@@ -205,11 +154,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void putInBasketItemsOver300RUB() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Дорогой товар");
         $("#n-price").setValue("100");
@@ -233,11 +182,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void putInBasketItemsFor300RUB() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Не дорогой товар");
         $("#n-price").setValue("100");
@@ -260,11 +209,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void putInBasketDifferentItems() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Первый товар");
         $("#n-price").setValue("10");
@@ -292,11 +241,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void addProductInBasketAndCheckModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").shouldBe(visible).setValue("Проверка модального окна");
         $("#n-price").setValue("50");
@@ -311,11 +260,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void addProductAndCheckModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $$("#n-name").first().setValue("Проверка модального окна");
         $("#n-price").setValue(String.valueOf("50"));
@@ -331,11 +280,11 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void updateProduct() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-        $("input[placeholder='Username']").setValue(Credentials.ADMIN_LOGIN);
-        $("input[placeholder='Password']").setValue(Credentials.ADMIN_PASSWORD);
+        $("input[placeholder='Username']").setValue(login);
+        $("input[placeholder='Password']").setValue(password);
         $("button.primary").click();
         $("#n-name").setValue("Самый лучший");
         $("#n-price").setValue("50");
@@ -351,7 +300,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("SelenideTests")
+    @Tag("PageObject/RestAssured/SelenidePageObject")
     void fullGoodsWorkflowTest() {
 
         given()

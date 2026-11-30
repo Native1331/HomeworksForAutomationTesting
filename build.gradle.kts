@@ -1,6 +1,11 @@
 plugins {
-    java
-    kotlin("jvm")
+    id("java")
+    id("io.qameta.allure") version "2.12.0"
+    kotlin("jvm") version "2.0.21"
+}
+
+kotlin {
+    jvmToolchain(21)
 }
 
 group = "org.example"
@@ -15,11 +20,11 @@ val testProps = listOf(
     "start_product_name", "start_product_price", "baseUrl"
 )
 
-
 tasks.withType<Test>().configureEach {
     testProps.forEach { key ->
         System.getProperty(key)?.let { systemProperty(key, it) }
     }
+    finalizedBy("allureReport")
 }
 
 tasks.test {
@@ -34,12 +39,13 @@ tasks.register<Test>("pageObjectTests") {
 }
 
 tasks.register<Test>("restAssuredTests") {
-    useJUnitPlatform { includeTags("RestAssuredTests") }
+    useJUnitPlatform { includeTags("OldHomeWork.RestAssuredTests") }
 }
 
 tasks.register<Test>("assertJTest") {
     useJUnitPlatform { includeTags("AssertJTest") }
 }
+
 tasks.register<Test>("mainPageTest") {
     useJUnitPlatform { includeTags("MainPageTests") }
 }
@@ -51,6 +57,10 @@ tasks.register<Test>("statusCodeTest") {
 tasks.register<Test>("seleniumTests") {
     useJUnitPlatform { includeTags("SeleniumTests") }
 }
+tasks.register<Test>(name="restAssuredWithBuilderTests"){
+    useJUnitPlatform{ includeTags("RestAssuredWithBuilderTests") }
+}
+
 
 tasks.register<Test>("selenideTests") {
     useJUnitPlatform { includeTags("SelenideTests") }
@@ -64,35 +74,66 @@ tasks.register<Test>("selenideWithPropertiesTests") {
     useJUnitPlatform { includeTags("SelenideWithPropertiesTests") }
 }
 
-tasks.register("Tests") {
-    doLast { println("Test run is over") }
-}
-
 dependencies {
-    testImplementation(platform("org.junit:junit-bom:6.1.3"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
+    // JUnit
+    testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.junit.jupiter:junit-jupiter:5.13.4")
+    runtimeOnly("org.junit.platform:junit-platform-launcher")
 
+    // Allure — все артефакты одной версии
+    testImplementation("io.qameta.allure:allure-selenide:2.29.1")
+    testImplementation("io.qameta.allure:allure-junit5:2.29.1")
+    testImplementation("io.qameta.allure:allure-rest-assured:2.29.1")
+    implementation("io.qameta.allure:allure-selenide:2.29.1")
+    implementation("io.qameta.allure:allure-junit5:2.29.1")
+    implementation("io.qameta.allure:allure-rest-assured:2.29.1")
+
+    // Ассерты и API-тесты
     testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("io.rest-assured:rest-assured:5.5.6")
+    implementation("org.assertj:assertj-core:3.27.7")
+    implementation("io.rest-assured:rest-assured:5.5.6")
+
+    // Selenium / Selenide — по одной версии
     testImplementation("org.seleniumhq.selenium:selenium-java:4.51.0")
     testImplementation("org.seleniumhq.selenium:selenium-devtools-v155:4.51.0")
     testImplementation("com.codeborne:selenide:7.19.0")
+    implementation("org.seleniumhq.selenium:selenium-java:4.51.0")
+    implementation("org.seleniumhq.selenium:selenium-devtools-v155:4.51.0")
+    implementation("com.codeborne:selenide:7.19.0")
 
+    // Утилиты
+    testImplementation("net.datafaker:datafaker:2.2.2")
+    testImplementation("com.fasterxml.jackson.core:jackson-core:2.22.1")
+    implementation("com.codeborne:selenide:7.5.1")
+    implementation("org.assertj:assertj-core:3.26.0")
+    implementation("io.qameta.allure:allure-selenide:2.29.0")
+    // Lombok
     compileOnly("org.projectlombok:lombok:1.18.46")
     annotationProcessor("org.projectlombok:lombok:1.18.46")
     testCompileOnly("org.projectlombok:lombok:1.18.46")
     testAnnotationProcessor("org.projectlombok:lombok:1.18.46")
+    compileOnly("org.projectlombok:lombok:1.18.46")
+    annotationProcessor("org.projectlombok:lombok:1.18.46")
 
-    implementation("org.slf4j:slf4j-api:2.0.18")
-    implementation("org.aeonbits.owner:owner:1.0.12")
+    // Логирование и конфиги
+    implementation("org.slf4j:slf4j-api:2.0.17")
     runtimeOnly("ch.qos.logback:logback-classic:1.4.14")
 
     implementation(kotlin("stdlib-jdk8"))
 }
 
-kotlin {
-    jvmToolchain(21)
+allure {
+    autoconfigure = true
+    aspectjweaver = true
+    version = "2.35.0"
+    tasks.named("allureReport") {
+        doFirst {
+            delete(layout.buildDirectory.dir("reports/allure-report/allureReport"))
+        }
+    }
+
 }
 
 tasks.withType<JavaCompile> {

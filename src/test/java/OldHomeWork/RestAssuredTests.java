@@ -1,3 +1,5 @@
+package OldHomeWork;
+
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
@@ -21,7 +23,7 @@ public class RestAssuredTests {
 
 
     @Test
-    @Tag("RestAssuredTests")
+    @Tag("OldHomeWork.RestAssuredTests")
     void getTest() {
         given()
                 .spec(basicRQ)
@@ -34,7 +36,7 @@ public class RestAssuredTests {
     }
 
     @Test
-    @Tag("RestAssuredTests")
+    @Tag("OldHomeWork.RestAssuredTests")
     void getTesWithRequestSpecification() {
         given()
                 .spec(basicRQ)
@@ -48,7 +50,7 @@ public class RestAssuredTests {
 
 
     @Test
-    @Tag("RestAssuredTests")
+    @Tag("OldHomeWork.RestAssuredTests")
     void fullGoodsWorkflowTest() {
 
         given()

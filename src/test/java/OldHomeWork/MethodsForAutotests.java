@@ -1,5 +1,6 @@
+package OldHomeWork;
+
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class MethodsForAutotests{
@@ -19,12 +20,12 @@ public class MethodsForAutotests{
 
     /*Первый метод-с использованием булевого значения*/
     public static boolean includeWordWithUppercase(List<String> words) {
-        if (words == null) {
+        if( words == null) {
             throw new IllegalArgumentException("Список не должен быть null");
         }
 
         for (String word : words) {
-            if (word != null && !word.isEmpty() && word.equals(word.toUpperCase())) {
+            if ((word != null) && (!word.isEmpty()) && (word.equals(word.toUpperCase()))){
                 return true;
             }
         }
@@ -56,7 +57,7 @@ public class MethodsForAutotests{
                 int code = Integer.parseInt(name);
                 result.add(code);
             } catch (NumberFormatException e) {
-                System.out.println("Не удалось распарсить цвет: '" + name + "' (будет 0)");
+                System.out.println("Не удалось распарсить цвет: '" + name + "' будет 0)");
                 result.add(0);
             }
         }

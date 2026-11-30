@@ -1,0 +1,4 @@
+public static final RequestSpecification postBasicRQ = new RequestSpecBuilder()
+            .setBaseUri("http://localhost:8080/")
+            .log(LogDetail.ALL)
+            .build();

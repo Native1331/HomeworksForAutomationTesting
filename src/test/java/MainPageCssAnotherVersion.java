@@ -1,13 +1,13 @@
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AllPages {
-        /*    Задача 1: написать локаторы (допускаются и CSS-,
+public class MainPageCssAnotherVersion {
+     /*    Задача 1: написать локаторы допускаются и CSS-,
     и XPath-локаторы) для следующих элементов:
  1.1. Список названий товаров.
 1.2. Список цен товаров.
-1.3. Название товара с ценой 25 (добавьте через админку).
-            1.4. Цена товара с названием «Стакан» (добавьте через админку).
+1.3. Название товара с ценой 25 добавьте через админку).
+            1.4. Цена товара с названием «Стакан» добавьте через админку).
             1.5. Список карточек товаров в корзине.
 1.6. Кнопка корзины.
 
@@ -26,11 +26,11 @@ public class AllPages {
     @FindBy(id = "n-price")
     private SelenideElement price;
     @FindBy(xpath = "//*[@id='n-price']")
-    private SelenideElement price1;
+    private SelenideElement priceXpath;
     @FindBy(xpath = "//input[@placeholder='Цена']")
-    private SelenideElement price2;
+    private SelenideElement priceXpath2;
     @FindBy(css = "#n-price")
-    private SelenideElement price3;
+    private SelenideElement priceCss;
     @FindBy(id = "nm-40")
     private SelenideElement nameOfMyNewGood;
     @FindBy(xpath = "//*[@id='nm-40']")

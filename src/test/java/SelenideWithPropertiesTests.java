@@ -1,3 +1,4 @@
+import PageObject.RestAssuredTests.TestConfig;
 import com.codeborne.selenide.*;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -6,34 +7,28 @@ import io.restassured.specification.RequestSpecification;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.Alert;
+
 import java.time.Duration;
+
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static io.restassured.RestAssured.given;
+import static java.util.logging.Level.CONFIG;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 @Slf4j
 public class SelenideWithPropertiesTests {
+    String baseUrl = TestConfig.baseUrl();
+    String browser = TestConfig.browserName();
+    String browserSize = TestConfig.browserSize();
+    String adminLogin = TestConfig.adminLogin();
+    String adminPassword = TestConfig.adminPassword();
 
-
-    //private static final String baseUrl = System.getProperty("base_url");
-    private static final String baseUrl = ConfigProvider.CONFIG.baseUrl();
-    private static final String browser = ConfigProvider.CONFIG.browserName();
-    private static final String browserSize = ConfigProvider.CONFIG.browserSize();
-    private static final String adminLogin = ConfigProvider.CONFIG.adminLogin();
-    private static final String adminPassword = ConfigProvider.CONFIG.adminPassword();
-   /* private static final String swaggerUrl = System.getProperty("swagger_url");
-    private static final String browser = System.getProperty("browser_name");
-    private static final String browserSize = System.getProperty("browser_size");
-    private static final String timeout =  ConfigProvider.CONFIG.timeout(); //
-    private static final String adminLogin = System.getProperty("admin_login");
-    private static final String adminPassword = System.getProperty("admin_password");*/
     private RequestSpecification postBasicRQ;
-    private static final long timeoutSeconds = parseTimeout(ConfigProvider.CONFIG.timeout());
-    // Для Configuration.timeout нужны миллисекунды
+    private static final long timeoutSeconds = parseTimeout(TestConfig.timeout());
     private static final long timeoutMs = timeoutSeconds * 1000;
 
     private static long parseTimeout(String value) {
@@ -47,6 +42,7 @@ public class SelenideWithPropertiesTests {
             return 10L;
         }
     }
+
     @BeforeEach
     public void setup() {
         log.info("Запуск автотестов");
@@ -105,7 +101,6 @@ public class SelenideWithPropertiesTests {
                 .click();
         $("a.btn-outline").click();
     }
-
 
 
     @Test
@@ -230,7 +225,7 @@ public class SelenideWithPropertiesTests {
         $("a").shouldHave(text("Вернуться на сайт")).click();
         $("button.btn[data-action='add-to-cart'][data-name='Проверка модального окна']").click();
         $("div.toast").shouldHave(
-                text("Проверка модального окна (1 шт.) добавлен в корзину"));
+                text("Проверка модального окна 1 шт.) добавлен в корзину"));
 
     }
 
@@ -258,7 +253,7 @@ public class SelenideWithPropertiesTests {
     @Tag("SelenideWithPropertiesTests")
     void updateProduct() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
-         $("input[placeholder='Username']").setValue(adminLogin);
+        $("input[placeholder='Username']").setValue(adminLogin);
         $("input[placeholder='Password']").setValue(adminPassword);
         $("button.primary").click();
         $("#n-name").setValue("Самый лучший");

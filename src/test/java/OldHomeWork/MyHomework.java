@@ -1,3 +1,5 @@
+package OldHomeWork;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -136,9 +138,9 @@ import java.util.List;
         public static String getEventInRange(int start, int end) {
     /* Задача 8: разработать метод с сигнатурой publiс static getEvenInRange(int start, int end).
     Метод принимает границы диапазона и возвращает строку,
-            состоящую только из чётных чисел внутри этого промежутка (включая границы),
+            состоящую только из чётных чисел внутри этого промежутка включая границы),
             разделённых пробелом.
-            Перед первым и после последнего числа пробел не ставится. Например: (2, 5) -> “2 4”
+            Перед первым и после последнего числа пробел не ставится. Например: 2, 5) -> “2 4”
 */
             String result = "";
             boolean first = true;
@@ -207,7 +209,7 @@ import java.util.List;
 
         public static List<String> removeSpecificName(List<String> list, String nameToRemove) {
    /* Задача 12: разработать метод с сигнатурой publiс static List<String> removeSpecificName
-            (List<String> list, String nameToRemove).
+            List<String> list, String nameToRemove).
              Метод принимает список и имя, которое нужно исключить.
     Возвращает новый список, не содержащий указанного имени.
 */
