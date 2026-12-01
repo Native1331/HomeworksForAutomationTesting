@@ -1,6 +1,6 @@
-package PageObject.SelenidePageObject;
+package PageObject.UI;
 
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import io.qameta.allure.Description;
@@ -10,7 +10,7 @@ import org.junit.jupiter.api.*;
 
 import java.util.List;
 
-import static PageObject.SelenidePageObject.MainAssertPage.assertThatPage;
+import static PageObject.UI.MainAssertPage.assertThatPage;
 import static com.codeborne.selenide.Configuration.baseUrl;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -53,7 +53,7 @@ public class MainObjectTests extends GoodsTestBase {
     @Step("Авторизация")
     @DisplayName(value = "Авторизация")
     @Description("Проверка авторизации")
-    @Tag("MainPageTests")
+    @Tag("Smoke")
     void login() {
         fillLoginAndPassword(adminLogin, adminPassword);
     }
@@ -61,7 +61,7 @@ public class MainObjectTests extends GoodsTestBase {
     @Test
     @Step("Добавить товар в корзину")
     @DisplayName(value = "Добавить товар в корзину")
-    @Tag("MainPageTests")
+    @Tag("Smoke")
     void addToCartAndVerifyInModal() {
         fillLoginAndPassword(adminLogin, adminPassword);
         addOneGood(startProductName, startProductPrice);
@@ -164,7 +164,7 @@ public class MainObjectTests extends GoodsTestBase {
     }
 
     @Test
-    @Tag("MainPageTests")
+    @Tag("Smoke")
     @Step("Положить в корзину один товар")
     void addProductInCartAndCheckModal() {
         fillLoginAndPassword(adminLogin, adminPassword);

@@ -1,4 +1,4 @@
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import com.codeborne.selenide.*;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -8,14 +8,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.Alert;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static io.restassured.RestAssured.given;
-import static java.util.logging.Level.CONFIG;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 

@@ -1,4 +1,4 @@
-package PageObject.SelenidePageObject;
+package PageObject.UI;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;

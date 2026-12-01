@@ -1,4 +1,4 @@
-package PageObject.SelenidePageObject;
+package PageObject.UI;
 
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
@@ -11,7 +11,7 @@ import org.openqa.selenium.Alert;
 import java.time.Duration;
 import java.util.List;
 
-import static PageObject.SelenidePageObject.GoodsTestBase.basicRQ;
+import static PageObject.UI.GoodsTestBase.basicRQ;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.switchTo;
 import static io.restassured.RestAssured.given;

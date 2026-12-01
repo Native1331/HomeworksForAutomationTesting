@@ -1,3 +1,5 @@
+import org.gradle.internal.impldep.org.junit.experimental.categories.Categories.CategoryFilter.include
+
 plugins {
     id("java")
     id("io.qameta.allure") version "2.12.0"
@@ -72,6 +74,32 @@ tasks.register<Test>("drAndDrTests") {
 
 tasks.register<Test>("selenideWithPropertiesTests") {
     useJUnitPlatform { includeTags("SelenideWithPropertiesTests") }
+}
+
+tasks.register<Test>("smokeUITest") {
+    useJUnitPlatform {
+        includeTags("Smoke")
+    }
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    include("PageObject/API/**")
+    systemProperty("selenide.headless", "true")
+}
+
+tasks.register<Test>("smokeApiTest") {
+    useJUnitPlatform {
+        includeTags("Smoke")
+    }
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    include("PageObject/API/**")
+}
+
+tasks.register("smoke") {
+    group = "verification"
+    description = "Smoke-прогон API- и UI-автотестов"
+    dependsOn(tasks.named("smokeApiTest"), tasks.named("smokeUITest"))
+    finalizedBy(tasks.named("allureReport"))
 }
 
 dependencies {

@@ -1,4 +1,4 @@
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
@@ -112,7 +112,7 @@ public class AnotherSelenideTests {
     // ---------- тесты ----------
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProduct() {
         loginAsAdmin();
         createGood("Самый лучший", "50");
@@ -121,7 +121,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addToCartAndVerifyInModal() {
         loginAsAdmin();
         createGood("Самый лучший", "50");
@@ -135,7 +135,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void loginWithInvalidCredentials() {
         $(".btn-outline").shouldBe(clickable).click();
         $("input[placeholder='Username']").setValue("wrong_user");
@@ -146,7 +146,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void cartIsClearedAfterRefresh() {
         loginAsAdmin();
         createGood("Товар для проверки корзины", "100");
@@ -161,7 +161,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketItemsOver300RUB() {
         loginAsAdmin();
         createGood("Дорогой товар", "100");
@@ -180,7 +180,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketItemsFor300RUB() {
         loginAsAdmin();
         createGood("Не дорогой товар", "100");
@@ -197,7 +197,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketDifferentItems() {
         loginAsAdmin();
         createGood("Первый товар", "10");
@@ -214,7 +214,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProductInBasketAndCheckModal() {
         loginAsAdmin();
         createGood("Проверка модального окна", "50");
@@ -227,7 +227,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProductAndCheckModal() {
         loginAsAdmin();
         createGood("Проверка модального окна", "50");
@@ -239,7 +239,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void updateProduct() {
         loginAsAdmin();
         createGood("Самый лучший", "50");
@@ -252,7 +252,7 @@ public class AnotherSelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void fullGoodsWorkflowTest() {
         given()
                 .spec(postBasicRQ)

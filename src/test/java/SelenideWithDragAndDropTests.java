@@ -1,4 +1,4 @@
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.AfterEach;
@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static PageObject.SelenidePageObject.SelenidePageTests.postBasicRQ;
+import static PageObject.UI.SelenidePageTests.postBasicRQ;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selenide.$$;

@@ -1,4 +1,4 @@
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import com.codeborne.selenide.*;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
@@ -85,7 +85,7 @@ public class SelenideTests {
 
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProduct() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -99,7 +99,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addToCartAndVerifyInModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -121,7 +121,7 @@ public class SelenideTests {
 
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void loginWithInvalidCredentials() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -132,7 +132,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void verifyCartPersistenceAfterRefresh() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -154,7 +154,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketItemsOver300RUB() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -182,7 +182,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketItemsFor300RUB() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -209,7 +209,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void putInBasketDifferentItems() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -241,7 +241,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProductInBasketAndCheckModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -260,7 +260,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void addProductAndCheckModal() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -280,7 +280,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void updateProduct() {
         $(".btn-outline").shouldBe(Condition.clickable).click();
         $("input[placeholder='Username']").setValue(login);
@@ -300,7 +300,7 @@ public class SelenideTests {
     }
 
     @Test
-    @Tag("PageObject/RestAssured/SelenidePageObject")
+    @Tag("PageObject/API/SelenidePageObject")
     void fullGoodsWorkflowTest() {
 
         given()

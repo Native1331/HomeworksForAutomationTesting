@@ -1,6 +1,7 @@
-package PageObject.SelenidePageObject;
+package PageObject.UI;
 
-import PageObject.RestAssured.TestConfig;
+import PageObject.API.RestApiBuilder;
+import PageObject.API.TestConfig;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.Step;
@@ -12,6 +13,7 @@ import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
 import io.restassured.specification.RequestSpecification;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -70,14 +72,13 @@ public abstract class GoodsTestBase {
                     new AllureSelenide().screenshots(true).savePageSource(false));
         }
     }
-
     static {
         RestAssured.filters(new RequestLoggingFilter(), new ResponseLoggingFilter());
 
         basicRQ = new RequestSpecBuilder()
                 .setBaseUri(TestConfig.baseUrl())
                 .addQueryParam("page", 0)
-                .addQueryParam("size", 10)
+                .addQueryParam("size", 500)
                 .setAuth(RestAssured.basic(TestConfig.adminLogin(), TestConfig.adminPassword()))
                 .build();
 
@@ -90,31 +91,31 @@ public abstract class GoodsTestBase {
 
 
     @Step("Очистка")
+    protected void cleanUpTestData() {
+        List<Integer> ids = RestApiBuilder.goods().get("/goods/list?page=0&size=500")
+                .then()
+                .statusCode(200)
+                .extract()
+                .jsonPath()
+                .getList("goods.id");
 
-    public static void cleanUpTestData() {
-        List<Map<String, Object>> allGoods = given().spec(basicRQ)
-                .when().get("/goods/list")
-                .then().statusCode(200)
-                .extract().jsonPath().getList("goods");   // массив лежит в корне ответа
-
-        if (allGoods == null || allGoods.isEmpty()) {
+        if (ids == null || ids.isEmpty()) {
             log.info("Нет товаров для очистки — ничего не удаляем.");
             return;
         }
 
-        for (Map<String, Object> good : allGoods) {
-            String name = String.valueOf(good.get("name"));
-            if (createdGoodsNames.contains(name)) {       // удаляем только созданное этим прогоном
-                int id = ((Number) good.get("id")).intValue();
-                given().spec(basicRQ)
-                        .pathParam("id", id)
-                        .when().delete("/goods/{id}")
-                        .then().statusCode(200);
-                log.info("Удалён тестовый товар: '{}' (id={})", name, id);
-            }
+        for (Integer id : ids) {
+            log.info("Удаляю товар id={}", id);
+            RestApiBuilder.goods().pathParam("id", id).delete("/goods/{id}");
         }
-        createdGoodsNames.clear();
-    }
+        for (Integer id : ids) {
+            log.info("Удаляю товар id={}", id);
+            int status = RestApiBuilder.goods().pathParam("id", id)
+                    .delete("/goods/{id}")
+                    .getStatusCode();
+            log.info("DELETE {} -> {}", id, status);
+        }}
+
 
     public static RequestSpecification authorized() {
         return given().auth()

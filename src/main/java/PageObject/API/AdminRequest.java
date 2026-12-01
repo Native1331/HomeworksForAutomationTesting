@@ -1,4 +1,4 @@
-package PageObject.RestAssured;
+package PageObject.API;
 import lombok.Builder;
 import lombok.Getter;
 

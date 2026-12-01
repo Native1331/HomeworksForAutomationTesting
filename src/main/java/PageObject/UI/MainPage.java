@@ -1,15 +1,16 @@
-package PageObject.SelenidePageObject;
+package PageObject.UI;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.support.FindBy;
 import java.time.Duration;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
-
+@Slf4j
 public class MainPage {
     // ---------- Форма создания товара ----------
     @FindBy(id = "n-name")

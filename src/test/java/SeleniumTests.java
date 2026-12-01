@@ -1,4 +1,4 @@
-import PageObject.RestAssuredTests.TestConfig;
+import PageObject.API.TestConfig;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
